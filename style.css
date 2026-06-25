@@ -1,0 +1,356 @@
+
+
+.handwritten {
+  width: 80vmin;
+  height: auto;
+  position: relative;
+  z-index: 9; /* Chỉ số càng cao càng nổi lên trên */
+  pointer-events: none;
+  
+  /* Nếu bạn muốn đổi màu chữ, hãy đổi currentColor ở thẻ path bên dưới 
+     hoặc thêm color: black; vào đây */
+}
+
+/* --- LOGIC ANIMATION CHO TẤT CẢ CÁC NÉT CHỮ --- */
+.handwritten path {
+  /* Định dạng nét bút */
+  /* fill: none; */
+  fill: transparent;
+  stroke: currentColor; 
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.6px; 
+  
+  /* Tạo hiệu ứng giấu nét ban đầu. 
+     Mẹo: Nếu chữ viết ra bị thiếu khúc đuôi, hãy tăng số 1000 này lên 2000 hoặc 3000 */
+  stroke-dasharray: 1000; 
+  stroke-dashoffset: 1000; 
+  
+  /* Cấu hình thời gian: Mỗi nét viết mất 0.4 giây (có thể tăng/giảm tùy ý) */
+  animation-name: draw-path, fill-color;
+  animation-duration: 0.4s, 0.5s; /* Vẽ nét mất 0.4s, đổ màu mất 0.5s */
+  animation-fill-mode: forwards, forwards;
+  /* animation-name: draw-path; */
+  
+  /* Công thức tự động tính thời gian chờ dựa vào thuộc tính --order trong HTML */
+  animation-delay: calc((var(--order) - 1) * 0.4s), 3.6s;
+
+
+  stroke-dasharray: 100;   /* Phải là 100 để khớp với pathLength */
+  stroke-dashoffset: 100;
+}
+
+.fpath {
+  stroke: black;
+  stroke-width: 100px;
+
+}
+
+@keyframes fill-color {
+  to { fill: black; } /* Hoặc bất kỳ màu nào bạn thích */
+}
+
+
+
+@keyframes draw-path {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- PHẦN LAYOUT NỀN VÀ NÚT REPLAY (Giữ nguyên gốc) --- */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+    background: oklch(98.7% 0.002 197.1);
+    overflow: hidden;
+  }
+
+  button {
+    position: absolute;
+    bottom: 2rem;
+    margin-inline: auto;
+    padding: 0.4rem 0.8rem 0.5rem;
+    font: inherit;
+    font-size: 0.9em;
+    color: oklch(15.3% 0.006 107.1);
+    border: 1px solid oklch(88% 0.011 106.6);
+    background: oklch(98.8% 0.003 106.5);
+    border-radius: 0.25rem;
+    cursor: pointer;
+    opacity: 0;
+    scale: 0.98;
+    box-shadow: 0 2px 2px -1px oklch(0 0 0 / 0.1);
+    transition: opacity 200ms ease-out;
+    transition-property: opacity, scale;
+    pointer-events: none;
+    touch-action: manipulation;
+  }
+
+  button.fade-in {
+    opacity: 1;
+    scale: 1;
+    pointer-events: initial;
+
+    &:active {
+      translate: 0 1px;
+      box-shadow: 0 1px 1px -1px oklch(0 0 0 / 0.1);
+    }
+  }
+}
+
+
+@keyframes put-up {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-150px) scale(1.5);
+  }
+}
+
+.put {
+  animation-duration: 0.6s; 
+  animation-timing-function: ease-out; /* Chuyển động chậm dần lúc kết thúc cho tự nhiên */
+  
+  /* Gọi tên kịch bản và ép trạng thái tàng hình lúc chờ */
+  animation-name: put-up;
+  animation-fill-mode: both; 
+  
+  /* CÔNG TẮC THỜI GIAN: Đợi đúng 3.8s mới bắt đầu chạy */
+  animation-delay: 3.8s;
+}
+
+/* --- GIAO DIỆN & HIỆU ỨNG TRÁI TIM --- */
+.floating-heart {
+  z-index: 2;
+  position: absolute;
+  top: -50%;
+  -webkit-transform: rotate(-45deg);
+  -moz-transform: rotate(-45deg);
+  -m-transform: rotate(-45deg);
+  transform: rotate(-45deg)
+}
+
+.floating-heart:before {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  display: block;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 100%;
+}
+
+.floating-heart:after {
+  position: absolute;
+  top: 0;
+  right: -50%;
+  display: block;
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 100%;
+}
+
+@-webkit-keyframes love {
+0%{top:110%}
+}
+@-moz-keyframes love {
+0%{top:110%}
+}
+@-ms-keyframes love {
+0%{top:110%}
+}
+@keyframes love {
+0%{top:110%}
+}
+
+.bg_heart {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1; /* Ép chìm xuống dưới cùng */
+  pointer-events: none; /* Không chặn thao tác click chuột của nút bấm */
+}
+
+.btn {
+
+  position: relative;
+  display: inline-block;
+  width: auto; 
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  margin: 0px 25px 15px;
+  min-width: 150px;
+  height: auto;
+  z-index: 11;
+  opacity: 1 !important; 
+  pointer-events: auto !important;
+  
+/* --- PHẦN CHỈNH SỬA ĐỂ CHỐNG LỆCH CHỮ --- */
+position: absolute !important; /* Rút nút khỏi không gian thực, không đẩy chữ nữa */
+margin: 0 !important; /* Xóa biên độ margin gây lệch ngang */
+bottom: 15%; /* Đẩy nút xuống phía dưới màn hình (Tăng giảm tùy ý) */
+left: 50%; /* Bắt đầu căn giữa */
+transform: translate(-50%,-50%); /* Căn giữa chính xác 100% */
+}
+  .btn span {         
+    position: relative;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* top: 0; left: 0; */
+
+    width: 100%;
+    padding: 15px 20px;
+    transition: 0.9s;
+  }
+
+  .btn-1 {
+    background-color: white; /* 1. Nền gốc màu trắng */
+  }
+  
+  .btn-1::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: 0; left: 0;
+    height: 100%; width: 100%;
+    background-color: black; /* 2. Nền khi hover là màu đen */
+    opacity: 0; /* Giấu nền đen đi lúc chưa hover */
+    transition: opacity 0.9s ease-out;
+    z-index: 0; /* Đẩy lớp nền xuống dưới chữ */
+  }
+  
+  .btn-1 span {
+    color: black; /* 3. Chữ gốc màu đen */
+    border: 1px solid black; /* Viền đen ton-sur-ton */
+    position: relative;
+    z-index: 1; /* Ép chữ luôn nổi lên trên cùng */
+    transition: 0.3s ease-out;
+  }
+  
+  /* --- HIỆU ỨNG SAU KHI HOVER (RÊ CHUỘT) --- */
+  .btn.hover-filled-opacity:hover::before {
+    opacity: 1; /* Kéo lớp nền đen hiện lên */
+  }
+  
+  .btn.hover-filled-opacity:hover span {
+    color: white; /* Đổi chữ thành màu trắng */
+  }
+
+  #action-btn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translate(-50%, -40%); /* Kéo nút lùi xuống một chút xíu để tạo hiệu ứng trượt */
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out !important; /* Hiện ra từ từ trong 1 giây */
+  }
+ 
+  
+  
+  /* Trạng thái khi nút được JavaScript gọi hiện ra */
+  #action-btn.show {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, -50%); /* Trượt về đúng vị trí căn giữa */
+  }
+
+
+  
+.btn2 {
+
+  position: relative;
+  /* display: inline-block; */
+  display: flex;
+  justify-content: center; /* Canh giữa văn bản theo chiều ngang */
+  align-items: center;  
+ 
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  margin: 0px 25px 15px;
+  min-width: 40px;
+  
+  height: 10px;
+  z-index: 99 !important;
+  opacity: 0;
+  pointer-events: none !important;
+  transition: opacity 1s ease-in-out !important;
+  border-radius: 10px;
+  align-items: center;
+  font-size: 5px;
+  align-content: center;
+  
+/* --- PHẦN CHỈNH SỬA ĐỂ CHỐNG LỆCH CHỮ --- */
+position: absolute !important; /* Rút nút khỏi không gian thực, không đẩy chữ nữa */
+margin: 0 !important; /* Xóa biên độ margin gây lệch ngang */
+top: 10%; /* Đẩy nút xuống phía dưới màn hình (Tăng giảm tùy ý) */
+right: 2%; /* Bắt đầu căn giữa */
+/* transform: translate(-50%,-50%); */
+}
+
+
+.show1 {
+  /* animation: fade-in 1.2s ease-in-out forwards; */
+  opacity: 1;
+  pointer-events: auto !important;
+}
+
+@keyframes fade-in-next {
+  0% {
+      opacity: 0;
+  }
+  100% {
+      opacity: 1;
+  }
+}
+
+
+
+/* Thu nhỏ vùng đệm (padding) và chỉnh lại cỡ chữ */
+
+  
+  .btn2::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: 0; left: 0;
+    height: 100%; width: 100%;
+    background-color: #6e1616 ; /* 2. Nền khi hover là màu đen */
+    /* border: 10px; */
+    opacity: 0; /* Giấu nền đen đi lúc chưa hover */
+    transition: opacity 0.9s ease-out;
+    z-index: 0; /* Đẩy lớp nền xuống dưới chữ */
+    border-radius: 10px;
+  }
+
+  /* --- HIỆU ỨNG SAU KHI HOVER (RÊ CHUỘT) --- */
+  .btn2.hover-filled-opacity:hover::before {
+    opacity: 1; /* Kéo lớp nền đen hiện lên */
+    /* color: #fff; */
+  }
+  
+  .btn2.hover-filled-opacity:hover span {
+    color: white; /* Đổi chữ thành màu trắng */
+  }
+
+  

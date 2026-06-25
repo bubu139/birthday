@@ -1,0 +1,427 @@
+@font-face {
+    font-family: 'Agrandir Wide'; 
+    src: url('font/Agrandir-Wide.otf') format('opentype'); /* Trỏ đúng tên file và định dạng OTF */
+    font-weight: normal; 
+    font-style: normal;
+    font-display: swap; 
+}
+
+:root {
+    /* SCSS Variables converted to CSS Custom Properties */
+    --color-env:  #D00000;;
+    --color-env2:  #bd1313; /* darken 3% */
+    --color-flap: #6e1616; /* darken 20% */
+    --color-bg: #fff   /* lighten 48% */    
+    --color-heart: #d00072; 
+
+    --env-border-radius: 6px;
+    --env-width: 280px;
+    --env-height: 180px;
+    --heart-width: 50px;
+    --font-letter:  'Agrandir Wide', sans-serif;
+}
+
+
+/* 
+body {
+    background-color:rgb(249, 145, 204);
+} */
+
+.envlope-wrapper {
+    position: fixed;
+    height: calc(var(--env-height) + 200px);
+    transform: translate(50%,-70%);
+    z-index: 1;
+    opacity: 0;
+}
+
+#envelope {
+
+    width: var(--env-width);
+    height: var(--env-height);
+    border-bottom-left-radius: var(--env-border-radius);
+    border-bottom-right-radius: var(--env-border-radius);
+    margin-left: auto;
+    margin-right: auto;
+    top: 150px;
+    background-color: var(--color-flap);
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    /* z-index: 11; */
+}
+
+.front { 
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 3;
+}
+
+.flap {
+    border-left: calc(var(--env-width) / 2) solid transparent;
+    border-right: calc(var(--env-width) / 2) solid transparent;
+    border-bottom: calc(var(--env-height) / 2 - 8px) solid transparent;
+    border-top: calc(var(--env-height) / 2 + 8px) solid var(--color-flap);
+    transform-origin: top;
+    pointer-events: none;
+}
+
+.pocket {
+    border-left: calc(var(--env-width)/2) solid var(--color-env);
+    border-right: calc(var(--env-width) / 2) solid var(--color-env);
+    border-bottom: calc(var(--env-height) / 2) solid var(--color-env2);
+    border-top: calc(var(--env-height) / 2) solid transparent;
+    border-bottom-left-radius: var(--env-border-radius);
+    border-bottom-right-radius: var(--env-border-radius);
+}
+
+.letter {
+    position: relative;
+    /* background-color: #D00000; */
+    background-color: #fff;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    height: 90%;
+    top: 5%;
+    border-radius: var(--env-border-radius);
+    box-shadow: 0 2px 26px rgba(0,0,0,.12);
+    cursor: pointer;
+}
+
+.letter:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-image: 
+        linear-gradient(180deg, 
+        rgba(255,255,255,0.00) 25%, 
+        rgba(215,227,239,0.70) 55%, 
+        rgba(215,227,239,1.00) 100%);
+}
+
+.words {
+    position: absolute;
+    left: 10%;
+    width: 80%;
+    height: 14%;
+    background-color: #EEEFF0;
+    opacity: 1;
+}
+
+.words.line1 {
+    top: 15%;
+    width: 20%;
+    height: 7%;
+}
+
+.words.line2 {
+    top: 30%;
+}
+
+.words.line3 {
+    top: 50%;
+}
+
+.words.line4 {
+    top: 70%;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+    transition: transform .4s ease, z-index .6s;
+    z-index: 1;
+}
+
+.close .flap {
+    transform: rotateX(0deg);
+    transition: transform .4s .6s ease, z-index 1s;
+    z-index: 5;
+}
+
+.close .letter {
+    transform: translateY(0px); 
+    transition: transform .4s ease, z-index 1s;
+    z-index: 1;
+}
+
+.open .letter {
+    transform: translateY(calc(var(--env-height) / -3));
+    transition: transform .4s .6s ease, z-index .6s;
+    z-index: 2;
+}
+
+.hearts {
+    position: absolute;
+    top: calc(var(--env-height) / 2);
+    left: 0;
+    right: 0;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    bottom: 0;
+    right: 10%;
+    pointer-events: none;
+}
+
+.heart:before,
+.heart:after {
+    position: absolute;
+    content: "";
+    left: var(--heart-width);
+    top: 0;
+    width: var(--heart-width);
+    height: calc(var(--heart-width) * 1.6);
+    background: var(--color-heart);
+    border-radius: var(--heart-width) var(--heart-width) 0 0;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+    pointer-events: none;
+}
+
+.heart:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.close .heart {
+    opacity: 0;
+    animation: none;
+}
+
+.a1 {
+    left: 20%;
+    transform: scale(0.6);
+    opacity: 1;
+    animation: slideUp 4s linear 1 forwards, sideSway 2s ease-in-out 4 alternate forwards;
+    animation-delay: .7s;
+}
+
+.a2 {
+    left: 55%;
+    transform: scale(1);
+    opacity: 1;
+    animation: slideUp 5s linear 1 forwards, sideSway 4s ease-in-out 2 alternate forwards;
+    animation-delay: .7s;
+}
+
+.a3 {
+    left: 10%;
+    transform: scale(0.8);
+    opacity: 1;
+    animation: slideUp 7s linear 1 forwards, sideSway 2s ease-in-out 6 alternate forwards;
+    animation-delay: .7s;
+}
+
+@keyframes slideUp {     
+    0% { top: 0; }
+    100% { top: -600px; }
+}
+
+@keyframes sideSway {
+    0% { margin-left: 0px; }
+    100% { margin-left: 50px; }
+}
+
+.reset {
+    text-align: center;
+}
+
+.reset button {
+    font-weight: 800;
+    font-style: normal;
+    transition: all .1s linear;
+    -webkit-appearance: none;
+    background-color: transparent;
+    border: solid 2px var(--color-env);
+    border-radius: 4px;
+    color: var(--color-env);
+    display: inline-block;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin: 5px;
+    padding: 10px;
+    line-height: 1em;
+    text-decoration: none;
+    min-width: 120px;
+    cursor: pointer;
+}
+
+.reset button:hover {
+    background-color: var(--color-env);
+    color: #fff;
+}
+
+/* --- PHẦN HIỆU ỨNG RÚT THƯ --- */
+@keyframes pullLetter {
+    0% { transform: translateY(-60px); }
+    100% { transform: translateY(-300px); }
+}
+
+@keyframes putLetter {
+    0% { transform: translateY(-300px) scale(1); }
+    100% { transform: translate(-30px,70px) scale(3.6);width: 120%; }
+}
+
+.pull {
+    animation: pullLetter 1.2s ease-in-out forwards;
+}
+
+.putt {
+    animation: putLetter 1.2s ease-in-out forwards;
+}
+
+/* * Chìa khóa thành công: Gọi đích danh ".open .letter.final" 
+ * để đánh bại sự ưu tiên của CSS cũ 
+ */
+.open .letter.final {
+    z-index: 20 !important;
+    transform: translate(-30px,70px) scale(3.6 ) !important;
+    width: 120%;
+}
+
+@keyframes fade-in {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+
+
+/* Định nghĩa hiệu ứng fadeIn */
+@keyframes fadeIn {
+    0% { 
+        opacity: 0; 
+        transform: translateY(10px); /* Lướt nhẹ từ dưới lên */
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.word-love {
+    position: absolute;
+    top: 5%; /* Đẩy lên cao một chút để đủ chỗ cho 11 dòng */
+    left: 5%;
+    width: 90%;
+    font-family: 'Dancing Script', cursive; /* Hoặc font Nunito tùy bạn chọn */
+    font-size: 9px; /* Kích thước vừa phải để không bị tràn thư */
+    color: #000;
+    line-height: 1;
+    text-align: left;
+    z-index: 10;
+    padding: 3px -10px 10px 2px;
+}
+
+.type-line {
+    min-height: 13px; 
+}
+
+/* Định dạng con trỏ chuột */
+.cursor {
+    display: inline-block;
+    font-weight: bold;
+    color: var(--color-heart);
+    margin-left: 2px;
+}
+
+.cursor.blink {
+    animation: blinkCursor 0.7s infinite;
+}
+
+.show {
+    animation: fade-btn 1.2s ease-in-out forwards;
+}
+
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes fade-btn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-letter {
+    0% {
+        opacity: 0;
+        z-index: 1;
+    }
+    100% {
+        opacity: 1;
+        z-index: 11;
+    }
+}
+
+@keyframes fade-hello {
+    0% {
+        opacity: 1;
+        transform: translateY(-150px) scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.5);
+    }
+}
+
+@keyframes fade-cake {
+    0% {
+        opacity: 0;
+        transform: translate(79%,-75%);
+        z-index: 0;
+    }
+    100% {
+        opacity: 1;
+        transform: translate(79%,-75%);
+        z-index: 12;
+    }
+}
+
+@keyframes fade-cake-out {
+    0% {
+        opacity: 1;
+        transform: translate(79%,-75%);
+        z-index: 12;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(79%,-75%);
+        z-index: 0;
+    }
+}
+
+@keyframes fade-out {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+
+
+@keyframes fade-out {
+    0% {
+        opacity: 1;
+        z-index: 1;
+    }
+    100% {
+        opacity: 0;
+        z-index: 0;
+    }
+}
